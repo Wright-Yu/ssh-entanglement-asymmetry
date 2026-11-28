@@ -18,8 +18,8 @@ GitHub**: the repository owner is a dedicated bot account.
    (`dsh-ai-research`, `ai-research-note-bot`, etc. if taken).  Use an email you
    can verify; GitHub keeps it private by default.  Leave the profile empty.
 2. Verify the email address (GitHub requires this before repository creation).
-3. Go to **Settings â†?Developer settings â†?Personal access tokens â†?Tokens
-   (classic) â†?Generate new token (classic)**.
+3. Go to **Settings â†’ Developer settings â†’ Personal access tokens â†’ Tokens
+   (classic) â†’ Generate new token (classic)**.
    - Note: `ssh-entanglement-asymmetry publish`
    - Expiration: 7 days
    - Scope: `repo` (or at minimum `public_repo`)
@@ -64,8 +64,8 @@ git push -u origin main
 ## Zenodo DOI (after GitHub publication)
 
 1. Sign in to <https://zenodo.org> with the same GitHub account.
-2. Enable the repository in *Settings â†?GitHub*.
-3. Create a GitHub release, e.g. tag `v0.2.0`.
+2. Enable the repository in *Settings â†’ GitHub*.
+3. Create a GitHub release, e.g. tag `v0.2.1`.
 4. Zenodo archives the release and mints a DOI; add the DOI badge to the README
    and the DOI to `CITATION.cff` (`identifiers` field).
 
@@ -100,7 +100,7 @@ limitations section of the paper, and `docs/self_audit.md`.
 - [x] `python src/audit.py` (20/20)
 - [x] `python formal/z3/verify.py` (32/32) and `lean formal/lean/SshVerification.lean`
 - [x] `cd paper && pdflatex main.tex && pdflatex main.tex`
-- [ ] push to GitHub (requires one credential); tag `v0.2.0`
+- [ ] push to GitHub (requires one credential); tag `v0.2.1`
 - [ ] Zenodo DOI added to README and `CITATION.cff`
 - [ ] (optional) arXiv submission from `paper/arxiv-submission.tar.gz`
 

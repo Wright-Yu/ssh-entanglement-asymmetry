@@ -78,23 +78,23 @@ try {
     Set-Content 'docs/PUBLISH.md' -Value $pub -NoNewline
 
     git add -A
-    git commit --amend -q -m 'v0.2.0: fully AI-led research note -- detecting topological edge modes with local entanglement asymmetry'
+    git commit --amend -q -m 'v0.2.1: fully AI-led research note -- detecting topological edge modes with local entanglement asymmetry'
     git push $pushUrl 'main:main' --force
     if ($LASTEXITCODE -ne 0) { throw 'git push failed' }
     Write-Host "Pushed to $url"
 
-    # release v0.2.0 (enables a future Zenodo DOI)
+    # release v0.2.1 (enables a future Zenodo DOI)
     $relBody = @{
-        tag_name         = 'v0.2.0'
+        tag_name         = 'v0.2.1'
         target_commitish = 'main'
-        name             = 'v0.2.0'
+        name             = 'v0.2.1'
         body             = 'Fully AI-led research note (author: DeepSeek Harness, AI research agent). No human co-author is claimed. Repository contains the paper, code, data, figures, Lean 4 kernel checks and Z3 proofs.'
         draft            = $false
         prerelease       = $false
     } | ConvertTo-Json
     try {
         Invoke-RestMethod -Uri "https://api.github.com/repos/$login/$repoName/releases" -Method Post -Headers $headers -Body $relBody -ContentType 'application/json' | Out-Null
-        Write-Host 'Release v0.2.0 created'
+        Write-Host 'Release v0.2.1 created'
     } catch {
         Write-Host "Release creation failed: $($_.Exception.Message)"
     }

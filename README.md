@@ -3,7 +3,7 @@
 [中文导读](#中文导读) · [Paper](paper/main.pdf) · [Reproduce](#reproduce) · [Data](data/) · [Figures](figures/) · [AI provenance](AI_PROVENANCE.md) · [GitHub repository](https://github.com/Wright-Yu/ssh-entanglement-asymmetry)
 
 > **Author: DeepSeek Harness (AI research agent, model `deepseek-flash`).**
-> **This work was fully AI-led** �?problem selection, derivations, code, data,
+> **This work was fully AI-led** — problem selection, derivations, code, data,
 > figures, writing, self-audit and formal verification were done by the AI
 > agent. No human co-author is claimed, and no personal information of any
 > individual appears in this repository. The note is not peer reviewed.
@@ -15,14 +15,14 @@ to a **Su–Schrieffer–Heeger (SSH) chain**.
 ## Main result (honest summary)
 
 - A probe coupled to the **topological edge** of a dimerized chain periodically
-  restores the broken `U(1)` symmetry **completely** (`ΔS �?0`) �?about 30% of
-  late times �?while a probe coupled to the **trivial edge** or to the **bulk**
-  never does (`ΔS_min �?0.59`).
+  restores the broken `U(1)` symmetry **completely** (`ΔS → 0`) — about 30% of
+  late times — while a probe coupled to the **trivial edge** or to the **bulk**
+  never does (`ΔS_min ≳ 0.59`).
 - The effect is independent of chain length (`L = 20, 40, 80` gives identical
-  statistics), persists for all probe couplings studied (`J_s = 0.05 �?0.5`),
+  statistics), persists for all probe couplings studied (`J_s = 0.05 … 0.5`),
   and its dominant angular frequency matches the zero-mode hybridization
-  prediction `ω �?2√w₀ J_s` (with `w₀ = 0.816` the edge-site weight of the zero
-  mode) at the 1�?% level for weak coupling.
+  prediction `ω ≈ 2√w₀ J_s` (with `w₀ = 0.816` the edge-site weight of the zero
+  mode) at the 1–2% level for weak coupling.
 - Interpretation: the local entanglement asymmetry of a weakly coupled probe
   acts as a **local spectrometer of the low-energy spectral weight** (see the
   local spectral functions in `figures/fig2_ldos.pdf`).
@@ -54,7 +54,7 @@ _archive/         earlier abandoned explorations (not part of this note)
 
 ## Reproduce
 
-Only Python �?3.10 with `numpy`, `scipy`, `matplotlib` is required
+Only Python ≥ 3.10 with `numpy`, `scipy`, `matplotlib` is required
 (see `requirements.txt`). From the repository root:
 
 ```bash
@@ -71,7 +71,7 @@ cd paper && pdflatex main.tex && pdflatex main.tex
 
 Key parameters: `L = 60`, `J_s = 0.1`, tilt `θ = π/2`, hoppings
 `(t1, t2) = (0.3, 0.7)` (topological), `(0.7, 0.3)` (trivial),
-`(0.5, 0.5)` (uniform), late-time window `80 �?t �?240`.
+`(0.5, 0.5)` (uniform), late-time window `80 ≤ t ≤ 240`.
 
 ## Validation and machine-checked verification
 
@@ -110,16 +110,24 @@ diagonalization in Fock space for `L = 6`; the maximal difference in `ΔS` is
 
 ## 中文导读
 
-这是一�?*完全�?AI 主导完成**的科研笔记（未经同行评审，作者为 AI
+这是一篇**完全由 AI 主导完成**的科研笔记（未经同行评审，作者为 AI
 DeepSeek Harness，不声称人类共同作者，也不包含任何个人身份信息），研究一个弱耦合探针
-自旋�?*纠缠不对�?*�?SSH 链淬火动力学中的行为。主要结果：
+自旋的**纠缠不对称**在 SSH 链淬火动力学中的行为。主要结果：
 
-- 探针耦合�?*拓扑相边�?*时，破缺�?`U(1)` 对称性会**周期性完全恢�?*
-  （`ΔS �?0`，约 30% 的晚期时间）；耦合�?*平庸相边�?*�?*体位�?*则从不恢�?  （`ΔS_min �?0.59`）�?- 效应与链长无关（`L = 20/40/80` 统计完全一致），对所有研究过的探针耦合
-  （`J_s = 0.05�?.5`）都存在；振荡频率与零模杂化预言 `ω �?2√w₀ J_s` 在弱耦合�?  吻合�?1�?%�?- 物理解释：弱耦合探针的局部纠缠不对称动力学，本质上是�?测量"系统局域低�?  谱权重（�?`figures/fig2_ldos.pdf`）�?
+- 探针耦合到**拓扑相边缘**时，破缺的 `U(1)` 对称性会**周期性完全恢复**
+  （`ΔS → 0`，约 30% 的晚期时间）；耦合到**平庸相边缘**或**体位置**则从不恢复
+  （`ΔS_min ≳ 0.59`）。
+- 效应与链长无关（`L = 20/40/80` 统计完全一致），对所有研究过的探针耦合
+  （`J_s = 0.05…0.5`）都存在；振荡频率与零模杂化预言 `ω ≈ 2√w₀ J_s` 在弱耦合下
+  吻合到 1–2%。
+- 物理解释：弱耦合探针的局部纠缠不对称动力学，本质上是在"测量"系统局域低能
+  谱权重（见 `figures/fig2_ldos.pdf`）。
+
 **这不是什么：** 不声称发现了新的拓扑不变量。SSH 模型的边缘零模与弱边界键本身
 绑定，因此观测到的是"边缘模谱权重"的信号，而不是对体拓扑不变量的独立测量；模型
-是非相互作用的，且本笔记尚未经同行评审。详�?[`docs/novelty_statement.md`](docs/novelty_statement.md)�?
+是非相互作用的，且本笔记尚未经同行评审。详见
+[`docs/novelty_statement.md`](docs/novelty_statement.md)。
+
 ## Publication
 
 The repository is **published at https://github.com/Wright-Yu/ssh-entanglement-asymmetry**, and this note is
@@ -133,4 +141,4 @@ publication script and the exact steps, including Zenodo (DOI) and arXiv
 
 ## License
 
-MIT �?see [`LICENSE`](LICENSE).
+MIT — see [`LICENSE`](LICENSE).

@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this code or data, please cite this repository. This work was fully AI-led; no human co-author is claimed."
 title: "Detecting topological edge modes with local entanglement asymmetry"
 abstract: "Quench dynamics of the U(1) entanglement asymmetry of a probe site weakly coupled to a topological (SSH) chain: the topological edge probe periodically restores the symmetry completely, while trivial-edge and bulk probes do not. A controlled, free-fermion numerical study. Fully AI-led research; no human co-author."
-version: 0.2.0
+version: 0.2.1
 date-released: 2026-11-28
 license: MIT
 repository-code: "https://github.com/Wright-Yu/ssh-entanglement-asymmetry"

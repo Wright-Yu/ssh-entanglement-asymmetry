@@ -7,7 +7,7 @@
 #   2. upload every tracked file as a Git blob
 #   3. create one tree + commit authored by "DeepSeek Harness (AI)"
 #   4. move the default branch to that commit
-#   5. create release v0.2.0 and verify the online files
+#   5. create release v0.2.1 and verify the online files
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
@@ -77,7 +77,7 @@ Write-Host "Created $($tree.Count) blobs"
 $newTree = Api 'Post' "$repoApi/git/trees" @{ tree = $tree }
 $date = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
 $commit = Api 'Post' "$repoApi/git/commits" @{
-    message   = 'v0.2.0: fully AI-led research note -- detecting topological edge modes with local entanglement asymmetry'
+    message   = 'v0.2.1: fully AI-led research note -- detecting topological edge modes with local entanglement asymmetry'
     tree      = $newTree.sha
     parents   = @($parentSha)
     author    = @{ name = $ai.name; email = $ai.email; date = $date }
@@ -88,17 +88,17 @@ Write-Host "Created commit $($commit.sha) (author: $($ai.name))"
 Api 'Patch' "$repoApi/git/refs/heads/$branch" @{ sha = $commit.sha; force = $true } | Out-Null
 Write-Host "Updated branch $branch"
 
-# --- release v0.2.0 --------------------------------------------------------
+# --- release v0.2.1 --------------------------------------------------------
 try {
     Api 'Post' "$repoApi/releases" @{
-        tag_name         = 'v0.2.0'
+        tag_name         = 'v0.2.1'
         target_commitish = $commit.sha
-        name             = 'v0.2.0'
+        name             = 'v0.2.1'
         body             = 'Fully AI-led research note (author: DeepSeek Harness, AI research agent). No human co-author is claimed. Repository contains the paper, code, data, figures, Lean 4 kernel checks and Z3 proofs.'
         draft            = $false
         prerelease       = $false
     } | Out-Null
-    Write-Host 'Release v0.2.0 created'
+    Write-Host 'Release v0.2.1 created'
 } catch { Write-Host "Release creation failed: $($_.Exception.Message)" }
 
 # --- verify ----------------------------------------------------------------
