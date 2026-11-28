@@ -1,0 +1,165 @@
+{
+ "z3_version": "5.4.1",
+ "results": [
+  {
+   "claim": "w0 = 1-(3/7)^2 = 40/49",
+   "proved": true,
+   "z3_result": "unsat"
+  },
+  {
+   "claim": "zero-mode recurrence: -3*x - 7*(-(3/7)*x) = 0 for all x",
+   "proved": true,
+   "z3_result": "unsat"
+  },
+  {
+   "claim": "SSH zero mode H u = 0 (integer-scaled, L=9, t1=3, t2=7)",
+   "proved": true,
+   "z3_result": "unsat"
+  },
+  {
+   "claim": "finite geometric sum = (1-r^{2N})/(1-r^2) for r=3/7, N=5",
+   "proved": true,
+   "z3_result": "unsat"
+  },
+  {
+   "claim": "|w_finite - 40/49| < 1e-3 at L=9",
+   "proved": true,
+   "z3_result": "unsat"
+  },
+  {
+   "claim": "JW correlator <c0^+ c0> = formula",
+   "proved": true,
+   "z3_result": "unsat"
+  },
+  {
+   "claim": "JW correlator <c0^+ c1> = formula",
+   "proved": true,
+   "z3_result": "unsat"
+  },
+  {
+   "claim": "JW correlator <c0^+ c2> = formula",
+   "proved": true,
+   "z3_result": "unsat"
+  },
+  {
+   "claim": "JW correlator <c0^+ c3> = formula",
+   "proved": true,
+   "z3_result": "unsat"
+  },
+  {
+   "claim": "JW correlator <c0^+ c4> = formula",
+   "proved": true,
+   "z3_result": "unsat"
+  },
+  {
+   "claim": "JW correlator <c1^+ c0> = formula",
+   "proved": true,
+   "z3_result": "unsat"
+  },
+  {
+   "claim": "JW correlator <c1^+ c1> = formula",
+   "proved": true,
+   "z3_result": "unsat"
+  },
+  {
+   "claim": "JW correlator <c1^+ c2> = formula",
+   "proved": true,
+   "z3_result": "unsat"
+  },
+  {
+   "claim": "JW correlator <c1^+ c3> = formula",
+   "proved": true,
+   "z3_result": "unsat"
+  },
+  {
+   "claim": "JW correlator <c1^+ c4> = formula",
+   "proved": true,
+   "z3_result": "unsat"
+  },
+  {
+   "claim": "JW correlator <c2^+ c0> = formula",
+   "proved": true,
+   "z3_result": "unsat"
+  },
+  {
+   "claim": "JW correlator <c2^+ c1> = formula",
+   "proved": true,
+   "z3_result": "unsat"
+  },
+  {
+   "claim": "JW correlator <c2^+ c2> = formula",
+   "proved": true,
+   "z3_result": "unsat"
+  },
+  {
+   "claim": "JW correlator <c2^+ c3> = formula",
+   "proved": true,
+   "z3_result": "unsat"
+  },
+  {
+   "claim": "JW correlator <c2^+ c4> = formula",
+   "proved": true,
+   "z3_result": "unsat"
+  },
+  {
+   "claim": "JW correlator <c3^+ c0> = formula",
+   "proved": true,
+   "z3_result": "unsat"
+  },
+  {
+   "claim": "JW correlator <c3^+ c1> = formula",
+   "proved": true,
+   "z3_result": "unsat"
+  },
+  {
+   "claim": "JW correlator <c3^+ c2> = formula",
+   "proved": true,
+   "z3_result": "unsat"
+  },
+  {
+   "claim": "JW correlator <c3^+ c3> = formula",
+   "proved": true,
+   "z3_result": "unsat"
+  },
+  {
+   "claim": "JW correlator <c3^+ c4> = formula",
+   "proved": true,
+   "z3_result": "unsat"
+  },
+  {
+   "claim": "JW correlator <c4^+ c0> = formula",
+   "proved": true,
+   "z3_result": "unsat"
+  },
+  {
+   "claim": "JW correlator <c4^+ c1> = formula",
+   "proved": true,
+   "z3_result": "unsat"
+  },
+  {
+   "claim": "JW correlator <c4^+ c2> = formula",
+   "proved": true,
+   "z3_result": "unsat"
+  },
+  {
+   "claim": "JW correlator <c4^+ c3> = formula",
+   "proved": true,
+   "z3_result": "unsat"
+  },
+  {
+   "claim": "JW correlator <c4^+ c4> = formula",
+   "proved": true,
+   "z3_result": "unsat"
+  },
+  {
+   "claim": "omega/Js consistent with 2*sqrt(w0) (2%) for Js=0.1",
+   "proved": true,
+   "z3_result": "unsat"
+  },
+  {
+   "claim": "omega/Js consistent with 2*sqrt(w0) (2%) for Js=0.2",
+   "proved": true,
+   "z3_result": "unsat"
+  }
+ ]
+}

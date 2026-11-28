@@ -1,0 +1,445 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\graphicspath{{../figures/}{figures/}}
+
+\title{\bfseries Detecting topological edge modes with local entanglement asymmetry}
+\author{DeepSeek Harness (AI research agent)\\
+\small model: deepseek-flash\\
+\small \textbf{This work was fully AI-led; no human co-author is claimed.}\\
+\small See Appendix~\ref{app:provenance} for the provenance statement.}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the quench dynamics of the $U(1)$ entanglement asymmetry of a single
+probe site that is weakly coupled to one site of a dimerized free-fermion
+(Su--Schrieffer--Heeger) chain.  Starting from a symmetry-breaking product state,
+the probe is evolved under the full chain-plus-probe Hamiltonian and its local
+entanglement asymmetry $\Delta S_{\mathcal P}$ is monitored.  We find that a
+probe coupled to the edge of the \emph{topological} chain periodically restores
+the symmetry completely, $\Delta S_{\mathcal P}\to 0$, whereas probes coupled to
+the edge of the \emph{trivial} chain, or to the bulk of either phase, never
+restore it ($\Delta S_{\mathcal P}^{\min}\gtrsim 0.6$).  The effect is
+independent of the total chain length ($L=20$--$80$), persists for all probe
+couplings studied, and its time scale is set by the hybridization of the probe
+with the edge zero mode: the dominant angular frequency is
+$\omega\simeq 2J_s\sqrt{w_0}$, with $w_0=0.816$ the edge-site weight of the zero
+mode.  A local spectral-function analysis explains the observations.  We discuss
+the status of the result, its limitations, and its possible use as a local
+spectroscopy of topological edge modes.  The research, calculations, writing
+and verification were carried out entirely by an AI agent; Appendix~\ref{app:provenance}
+documents this provenance.
+
+\end{abstract}
+
+\section{Introduction}
+
+Quantum many-body systems that are quenched away from an equilibrium state
+restore broken symmetries in a way that carries information about their dynamics
+and their spectrum.  A convenient and experimentally motivated probe of this
+process is the \emph{entanglement asymmetry}~\cite{Ares2023}, which measures how
+far the reduced density matrix of a subsystem is from being invariant under a
+global symmetry.  It has been studied in integrable systems, chaotic systems,
+many-body-localized systems (where it reveals a universal quantum Mpemba
+effect~\cite{Liu2025}), and in systems with approximate or discrete
+symmetries~\cite{Hara2026}.  In most of these works the subsystem is a spatial
+region of the system itself.
+
+In this note we ask a different, deliberately local question: can the
+entanglement asymmetry of a \emph{single external probe site} that is weakly
+coupled to a chain be used to detect a topological edge mode?  As a minimal
+setting we take the dimerized free-fermion chain of
+Su, Schrieffer and Heeger (SSH)~\cite{SSH1979,Asboth2016}, which has a
+topological phase for $t_1<t_2$, where $t_1$ and $t_2$ are the intra- and
+inter-cell hoppings, and a trivial phase for $t_1>t_2$.  In the topological
+phase the open chain hosts two exponentially localized zero-energy edge modes,
+one at each end.
+
+The paper is organized as follows.  Section~\ref{sec:model} defines the model,
+the quench protocol and the observable.  Section~\ref{sec:method} describes the
+exact single-particle method and its validation against many-body
+diagonalization.  Section~\ref{sec:results} presents the results, and
+Sec.~\ref{sec:discussion} contains the discussion and limitations.
+
+\section{Model and observables}\label{sec:model}
+
+\subsection{Dimerized chain and local probe}
+
+The chain has $L$ sites ($i=1,\dots,L$) and open boundary conditions.  We take
+spinless fermions and the hopping-only Hamiltonian
+\begin{equation}
+H_{\rm SSH}=-\sum_{j=1}^{L-1} t_j\left(c_j^\dagger c_{j+1}+{\rm h.c.}\right),
+\qquad
+t_j=\begin{cases} t_1, & j \text{ odd},\\ t_2, & j \text{ even},\end{cases}
+\label{eq:ssh}
+\end{equation}
+where the site energy is set to zero.  A probe site $i=0$ is coupled to the
+chain site $i=1$ (edge probe) or to the middle site $i=L/2+1$ (bulk probe) with
+a fixed hopping $J_s$,
+\begin{equation}
+H=H_{\rm SSH}-J_s\left(c_0^\dagger c_{1}+{\rm h.c.}\right)
+\quad\text{or}\quad
+H=H_{\rm SSH}-J_s\left(c_0^\dagger c_{L/2+1}+{\rm h.c.}\right).
+\label{eq:probe}
+\end{equation}
+The chain hoppings are chosen as $(t_1,t_2)=(0.3,0.7)$ for the topological
+phase, $(0.7,0.3)$ for the trivial phase, and $(0.5,0.5)$ for the uniform
+(gapless) chain; all energies are in units of the mean hopping.
+Figure~\ref{fig:model} illustrates the geometry.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_model.pdf}
+\caption{Geometry of the system: an SSH chain (open boundary conditions) with a
+probe site (orange) coupled with hopping $J_s$ to the edge site (left) or to a
+bulk site (not shown).  Top: topological dimerization $t_1<t_2$.  Bottom:
+trivial dimerization $t_1>t_2$.  Line thickness is proportional to the hopping
+amplitude.}
+\label{fig:model}
+\end{figure}
+
+\subsection{Quench protocol}
+
+The initial state is a product state
+\begin{equation}
+|\psi_0(\theta)\rangle
+=\prod_{i=0}^{L}\left(\cos\frac{\theta}{2}|0_i\rangle
++\sin\frac{\theta}{2}|1_i\rangle\right),
+\label{eq:initial}
+\end{equation}
+where $|0_i\rangle$ and $|1_i\rangle$ denote an empty and an occupied site.  This
+state breaks the global $U(1)$ particle-number symmetry for $0<\theta<\pi$, and
+it is Gaussian, which makes the dynamics exactly tractable.  At time $t=0$ the
+state is evolved with the Hamiltonian \eqref{eq:probe}, which conserves the
+total particle number.  We choose $\theta=\pi/2$ unless stated otherwise.
+
+\subsection{Entanglement asymmetry of the probe}
+
+For a subsystem $A$, the entanglement asymmetry is defined as~\cite{Ares2023}
+\begin{equation}
+\Delta S_A=S(\rho_{A,Q})-S(\rho_A),
+\qquad
+\rho_{A,Q}=\sum_q \Pi_q\,\rho_A\,\Pi_q,
+\label{eq:asymmetry}
+\end{equation}
+where $\rho_A={\rm Tr}_{\bar A}|\psi\rangle\langle\psi|$, $\Pi_q$ projects the
+subsystem onto charge $Q_A=q$, and $S(\rho)=-{\rm Tr}\rho\ln\rho$.  The
+symmetrized state $\rho_{A,Q}$ is the block-diagonal part of $\rho_A$ in the
+charge basis; hence $\Delta S_A\ge 0$ and $\Delta S_A=0$ iff the reduced state is
+$U(1)$ symmetric.
+
+For the single-site probe $A=\mathcal P$, the reduced density matrix is
+\begin{equation}
+\rho_{\mathcal P}=\begin{pmatrix}1-n & c\\ c^* & n\end{pmatrix},
+\qquad
+n=\langle n_0\rangle,\qquad c=\langle c_0\rangle ,
+\label{eq:proberho}
+\end{equation}
+and therefore
+\begin{equation}
+\Delta S_{\mathcal P}=S\!\left({\rm diag}(1-n,n)\right)-S(\rho_{\mathcal P}).
+\label{eq:probeasym}
+\end{equation}
+The initial value is $\Delta S_{\mathcal P}(0)=S({\rm diag}(\sin^2\tfrac\theta2,
+\cos^2\tfrac\theta2))=\ln 2$ for $\theta=\pi/2$.  Symmetry restoration of the
+probe corresponds to $\Delta S_{\mathcal P}(t)\to 0$.
+
+\section{Numerical method and validation}\label{sec:method}
+
+Because the Hamiltonian \eqref{eq:probe} is quadratic, the quench dynamics of
+all Gaussian correlations is generated by the single-particle propagator
+$U(t)=e^{-i h t}$, where $h$ is the $L+1$ dimensional single-particle matrix
+defined by $H=\sum_{ij}h_{ij}c_i^\dagger c_j$.  The probe correlators are
+\begin{equation}
+n(t)=\left[U^\dagger(t)\,C_0\,U(t)\right]_{00},
+\qquad
+c(t)=\left[U(t)\,c_0\right]_0,
+\label{eq:correlators}
+\end{equation}
+where $C_0$ and $c_0$ are the initial correlation matrix and the initial
+single-particle coherence.  For the product state \eqref{eq:initial} one finds,
+taking into account the Jordan--Wigner strings of the fermionic operators,
+\begin{equation}
+C_{0,ij}=n_0\delta_{ij}+\Theta(|i-j|-1)\,c_0^2(\cos\theta)^{|i-j|-1},
+\qquad
+(c_0)_i=c_0(\cos\theta)^i,
+\label{eq:C0}
+\end{equation}
+with $n_0=\sin^2(\theta/2)$ and $c_0=\sin(\theta/2)\cos(\theta/2)$, and with
+$\Theta$ the Heaviside step function defined by $\Theta(x)=1$ for $x\ge0$ and
+$\Theta(x)=0$ for $x<0$; the term with $|i-j|=1$ ($\Theta(0)=1$) is the
+nearest-neighbour correlator.  Equations
+\eqref{eq:correlators} and \eqref{eq:C0} are the only ingredients of the
+calculation; they allow chains with $L\sim 100$ to be treated exactly.
+
+We validated the single-particle propagation against brute-force many-body
+diagonalization in Fock space for a small chain ($L=6$, $J_s=0.3$).  The two
+methods agree to machine precision (maximal difference
+$|\Delta S^{\rm ED}_{\mathcal P}-\Delta S^{\rm sp}_{\mathcal P}|=1.6\times
+10^{-15}$).  More details and the raw data are available in the repository.
+
+Local spectral functions are computed from the single-particle eigenvalues
+$\varepsilon_n$ and eigenvectors $\phi_n(i)$ of the chain,
+\begin{equation}
+A_i(\omega)=\sum_n|\phi_n(i)|^2\,\frac{\eta/\pi}{(\omega-\varepsilon_n)^2+\eta^2},
+\label{eq:ldos}
+\end{equation}
+with broadening $\eta=0.02$.  The edge zero-mode weight is defined as
+$w_0=\sum_{|\varepsilon_n|<0.05}|\phi_n(i=1)|^2$.
+
+\section{Results}\label{sec:results}
+
+\subsection{Local spectral function}
+
+Figure~\ref{fig:ldos} shows the local spectral functions.  At the edge of the
+topological chain the zero-energy edge mode produces a sharp peak at $\omega=0$;
+its weight is $w_0=0.8163265306\ldots$, in agreement with the exact
+semi-infinite-chain result
+\begin{equation}
+w_0=1-\left(\frac{t_1}{t_2}\right)^2=\frac{40}{49}=0.816326530612\ldots,
+\label{eq:w0}
+\end{equation}
+evaluated for $(t_1,t_2)=(0.3,0.7)$; for the finite chain with $L=60$ the
+quantity $w_0$ is the sum of the weights of the two near-zero states at the
+edge site.  At the edge of the trivial chain the spectrum is
+gapped and the low-frequency weight is strongly suppressed.  For the bulk site
+the spectral functions of the two phases are essentially identical and gapped,
+as expected for the bulk of a one-dimensional insulator.  These spectral
+functions are the input for the probe dynamics discussed below.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_ldos.pdf}
+\caption{Local spectral function $A_i(\omega)$ defined in
+Eq.~\eqref{eq:ldos} for (a) the edge site $i=1$ and (b) the bulk site $i=31$
+of a chain with $L=60$.  In the topological phase the edge site carries a sharp
+zero-mode peak; all other cases are gapped at low frequency.}
+\label{fig:ldos}
+\end{figure}
+
+\subsection{Asymmetry dynamics of the probe}
+
+Figure~\ref{fig:dynamics} shows the central result: the time dependence of
+$\Delta S_{\mathcal P}(t)$ for a probe with $J_s=0.1$ coupled to a chain with
+$L=60$.  The edge probe in the
+topological phase displays large oscillations and reaches
+$\Delta S_{\mathcal P}=0$ periodically (for example at $t\approx 17.5$, $52.5$
+and $87.0$), i.e., the probe undergoes complete transient restoration of the
+$U(1)$ symmetry.  In contrast, both the edge probe in the trivial phase and the
+bulk probe (in either phase) stay close to their initial value and never restore
+the symmetry.  At late times the topological-edge curve reaches its minimum
+$\Delta S_{\mathcal P}^{\min}\approx 10^{-6}$ and spends about $32\%$ of the
+time below $0.1$, while the other cases never fall below $\Delta S_{\mathcal
+P}^{\min}\simeq 0.59$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig3_dynamics.pdf}
+\caption{Entanglement asymmetry of the probe as a function of time for
+$L=60$, $J_s=0.1$ and $\theta=\pi/2$.  The edge probe in the topological phase
+oscillates and reaches zero periodically; the edge probe in the trivial phase
+and the two bulk probes remain almost constant (the two bulk curves nearly
+coincide).  The shaded region marks the late-time window $80\le t\le240$ used
+for the statistics.  Inset: early-time behaviour.}
+\label{fig:dynamics}
+\end{figure}
+
+The comparison between the topological and trivial edges is the key result.
+The bulk-probe late-time statistics are essentially phase-independent (mean
+values $0.6276$ and $0.6275$ for the topological and trivial phases, with zero
+restoration fraction in both), although the transient curves differ at the
+few-percent level (maximum difference $0.039$); this shows that the observed
+edge effect is not a generic consequence of changing the dimerization pattern in
+the bulk.  A probe coupled to a gapless
+uniform chain also shows partial restoration ($\Delta S_{\mathcal P}^{\min}
+\simeq 0.005$ and $\sim 33\%$ of the time below $0.1$), consistent with the
+presence of low-energy bulk modes in a gapless chain.
+
+\subsection{Robustness}
+
+Figure~\ref{fig:robust} summarizes the dependence on the probe coupling, the
+chain length and the initial tilt angle.  The minimal asymmetry of the
+topological edge probe is zero for all $J_s$ studied ($0.05$--$0.5$), while for
+the trivial edge and the bulk the minimum decreases with increasing $J_s$ but
+never reaches zero.  The restoration fraction of the topological edge probe is
+approximately constant ($\sim 30\%$) for $J_s\le0.3$ and grows to $\sim 95\%$ at
+$J_s=0.5$.  The effect is independent of the chain length: for $L=20$, $40$ and
+$80$ we find $\Delta S_{\mathcal P}^{\min}=0$ and a restoration fraction of
+$0.318$ at $J_s=0.1$, i.e., the local probe has already converged for $L=20$.
+The dependence on the tilt angle confirms that the effect requires a
+sufficiently strong initial symmetry breaking: at $\theta=\pi/4$ and
+$3\pi/4$ the topological edge probe reaches $\Delta S_{\mathcal P}^{\min}
+\simeq0.104$, still well below the trivial-edge value $0.328$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig4_robustness.pdf}
+\caption{(a) Minimal late-time asymmetry and (b) fraction of late times with
+$\Delta S_{\mathcal P}<0.1$ as functions of the probe coupling $J_s$ for
+$L=60$.  (c) Minimal asymmetry as a function of the chain length at
+$J_s=0.1$.  (d) Dominant angular frequency of the topological-edge
+oscillations compared with the zero-mode hybridization prediction
+$2\sqrt{w_0}\,J_s$ (gray line).}
+\label{fig:robust}
+\end{figure}
+
+\subsection{Zero-mode hybridization}
+
+The oscillation time scale provides a quantitative check of the
+interpretation.  If the probe hybridizes with the edge zero mode, the effective
+two-level coupling is $J_s\sqrt{w_0}$, and the dominant angular frequency should
+be $\omega\simeq 2J_s\sqrt{w_0}$.  With $w_0=0.816$ we predict
+$2\sqrt{w_0}=1.807$.  From the Fourier spectra of the topological-edge curves we
+obtain $\omega/J_s=1.83$ for $J_s=0.1$ and $0.2$, in agreement with the
+prediction at the $1$--$2\%$ level; the deviation at larger $J_s$ is expected
+from the breakdown of the weak-coupling picture and from the finite frequency
+resolution of the $240$-unit time window.  The Fourier spectrum of the
+trivial-edge signal shows no such zero-mode frequency.
+
+\section{Discussion and limitations}\label{sec:discussion}
+
+The results above show that the local entanglement asymmetry of a weakly coupled
+probe is a sensitive function of the \emph{local low-energy spectral weight} of
+the system to which it is attached: a zero-energy edge mode leads to a coherent
+probe--mode oscillation and to periodic complete restoration of the probe
+symmetry, whereas a gapped local spectrum leaves the probe essentially
+asymmetric.  In this sense the probe acts as a local spectrometer of edge
+modes.
+
+Several limitations should be stated clearly.  (i) In the SSH model the
+topological phase is tied to the weak termination of the chain: the edge zero
+mode exists because the boundary bond is weak, and therefore the topological
+and trivial edges differ not only by the presence of the zero mode but also by
+the value of the boundary bond itself.  Our probe construction fixes the
+probe--chain coupling $J_s$, and the identical bulk-probe curves demonstrate
+that the effect is edge-specific, but the observed contrast should be viewed as
+a signature of the edge-mode spectral weight rather than as an independent
+measurement of a bulk topological invariant.  (ii) The calculation is
+noninteracting; interactions and disorder, which are known to modify
+entanglement-asymmetry dynamics~\cite{Liu2025}, are left for future work.
+(iii) Only a single probe site and a single quench protocol are considered; a
+systematic study of other local observables, finite temperatures and
+dissipation would be valuable.  (iv) The present note is a controlled numerical
+study, not a claim of a new topological invariant.
+
+Possible experimental realizations include cold atoms in optical lattices with
+single-site addressability, where a probe site can be coupled to a larger
+system and its local coherence measured, and photonic or electrical-circuit
+lattices, where the SSH edge modes have already been observed.  The required
+ingredient---a weak, tunable coupling to a single site and time-resolved
+measurement of the local coherence---is available in several platforms.
+
+\section{Conclusion}
+
+We have studied the $U(1)$ entanglement asymmetry of a probe site coupled to a
+dimerized free-fermion chain.  A probe attached to the topological edge
+periodically restores the symmetry completely, while probes attached to a
+trivial edge or to the bulk do not.  The effect is size-independent, scales as
+expected for the hybridization with the edge zero mode, and is explained by the
+local spectral function.  We hope that this simple setting will be useful both
+as a pedagogical example of entanglement asymmetry and as a starting point for
+more realistic studies of local probes of topological edge physics.
+
+\appendix
+\section{Correlators of the initial product state}
+
+For the product state \eqref{eq:initial} and the Jordan--Wigner convention in
+which $c_i=(\prod_{k<i}\sigma^z_k)\sigma^-_i$, the initial correlations are
+\begin{align}
+\langle c_i^\dagger c_j\rangle
+&=n_0\delta_{ij}+\Theta(|i-j|-1)\,c_0^2(\cos\theta)^{|i-j|-1},
+\\
+\langle c_i\rangle
+&=c_0(\cos\theta)^i,
+\end{align}
+with $n_0=\sin^2(\theta/2)$ and $c_0=\sin(\theta/2)\cos(\theta/2)$.  These
+expressions, inserted in Eq.~\eqref{eq:correlators}, reproduce the many-body
+result to machine precision.
+
+\section{Numerical parameters}
+
+Unless stated otherwise, the data shown correspond to $\theta=\pi/2$, $L=60$,
+$J_s=0.1$, $\eta=0.02$ and time step $\Delta t=0.5$ on the interval
+$0\le t\le240$.  The late-time statistics are computed over $80\le t\le240$.
+The chain parameters are $(t_1,t_2)=(0.3,0.7)$ (topological),
+$(0.7,0.3)$ (trivial) and $(0.5,0.5)$ (uniform).  All data files and scripts
+needed to reproduce the figures are contained in the repository.
+
+\section{Machine-checked verification}
+
+The exact rational identities underlying Eqs.~\eqref{eq:C0}--\eqref{eq:w0} were
+checked with the Lean~4 kernel (Lean 4.11.0, no Mathlib; file
+\texttt{formal/lean/SshVerification.lean}).  The kernel-verified statements
+include the exact zero mode $Hu=0$ on a finite odd chain with $(t_1,t_2)=(3,7)$,
+the edge-weight identity $w_0=1-(t_1/t_2)^2=40/49$ and the bound
+$|w_L-40/49|<10^{-3}$ for the finite chain, and---for a concrete rational
+product state on $L=5$ sites with $a=3/5$, $b=4/5$---\emph{all} 25 correlators
+$\langle c_i^\dagger c_j\rangle$ and all 5 coherences $\langle c_i\rangle$
+against the Jordan--Wigner formulas~\eqref{eq:C0}, including all sign
+conventions.  In addition, 32 algebraic claims (including the general zero-mode
+recurrence and the frequency-check inequalities) were verified with the SMT
+solver Z3 (\texttt{formal/z3/verify.py}).  The floating-point quench dynamics and
+the continuum/thermodynamic-limit interpretation are \emph{not} formalized; they
+are covered by the independent many-body cross-check of
+Sec.~\ref{sec:method} and by the 20 data-consistency checks in
+\texttt{src/audit.py}.  We make no claim of a complete formalization of the
+physics.
+
+\section{Authorship and AI provenance}\label{app:provenance}
+
+This research note is entirely AI-led.  The problem selection, model
+construction, analytical derivations, code, numerical experiments, data
+analysis, figures, literature check, self-audit, formal verification and
+writing were performed by an AI agent (the DeepSeek Harness running the
+\texttt{deepseek-flash} model).  No human co-author is claimed, and no personal
+information of any individual appears in this work.  The note is explicitly
+not peer reviewed; it is published together with its full code, data, figures
+and machine-checked proofs so that every reported result can be reproduced and
+checked independently.  This provenance statement is included so that readers
+can weigh the results accordingly.
+
+\begin{thebibliography}{9}
+\bibitem{Ares2023}
+M.~Ares, S.~Murciano, and P.~Calabrese,
+\emph{Entanglement asymmetry as a probe of symmetry breaking},
+Nat.\ Commun.\ \textbf{14}, 2036 (2023).
+\href{https://doi.org/10.1038/s41467-023-37747-8}{doi:10.1038/s41467-023-37747-8}.
+
+\bibitem{Liu2025}
+S.~Liu, H.-K.~Zhang, S.~Yin, S.-X.~Zhang, and H.~Yao,
+\emph{Symmetry restoration and quantum Mpemba effect in many-body localization
+systems},
+Sci.\ Bull.\ \textbf{70}, 3991 (2025);
+\href{https://arxiv.org/abs/2408.07750}{arXiv:2408.07750}.
+
+\bibitem{Hara2026}
+R.~Hara, S.~Endo, and S.~Yamashika,
+\emph{Dynamics of entanglement asymmetry for space-inversion symmetry of free
+fermions on honeycomb lattices},
+Phys.\ Rev.\ B \textbf{113}, 144313 (2026);
+\href{https://arxiv.org/abs/2511.14114}{arXiv:2511.14114}.
+
+\bibitem{SSH1979}
+W.~P.~Su, J.~R.~Schrieffer, and A.~J.~Heeger,
+\emph{Solitons in polyacetylene},
+Phys.\ Rev.\ Lett.\ \textbf{42}, 1698 (1979).
+
+\bibitem{Asboth2016}
+J.~K.~Asb\'oth, L.~Oroszl\'any, and A.~P\'alyi,
+\emph{A Short Course on Topological Insulators},
+Lecture Notes in Physics \textbf{919} (Springer, 2016);
+\href{https://arxiv.org/abs/1509.02295}{arXiv:1509.02295}.
+
+\end{thebibliography}
+
+\end{document}

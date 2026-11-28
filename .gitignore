@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# LaTeX auxiliary files (keep main.pdf tracked)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.synctex.gz
+paper/*.fls
+paper/*.fdb_latexmk
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local archives / earlier explorations / toolchains
+dist/
+submission/
+_archive/
+scratch/
+tools/
+libs/
+_verify_clean/
+
+# GitHub publishing token (never commit)
+.github_token
+*.token

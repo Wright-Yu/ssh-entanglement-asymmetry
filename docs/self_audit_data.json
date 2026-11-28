@@ -1,0 +1,102 @@
+[
+ {
+  "name": "JW correlator formula (exact rationals, L=5, a=3/5, b=4/5)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "initial density n0 = b^2 = 16/25",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "SSH zero mode H v = 0 (exact rationals, L=9, t1=3, t2=7)",
+  "ok": true,
+  "detail": "v_(2k+1) = (-3/7)^k"
+ },
+ {
+  "name": "edge weight: exact finite geometric sum equals closed form",
+  "ok": true,
+  "detail": "N=5, r=3/7"
+ },
+ {
+  "name": "edge weight identity w0 = 1-(t1/t2)^2 = 40/49 (semi-infinite limit)",
+  "ok": true,
+  "detail": "finite L=9: 0.816497212270401, limit: 0.816326530612245"
+ },
+ {
+  "name": "ED vs single-particle max |DeltaS| < 1e-12",
+  "ok": true,
+  "detail": "1.61e-15"
+ },
+ {
+  "name": "numeric zero-mode weight equals 40/49",
+  "ok": true,
+  "detail": "0.816326530612245"
+ },
+ {
+  "name": "trivial edge zero-mode weight = 0",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "bulk zero-mode weight < 1e-9 (both phases)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "topological edge: DeltaS_min < 1e-4",
+  "ok": true,
+  "detail": "9.76e-07"
+ },
+ {
+  "name": "topological edge: restoration fraction ~ 0.318",
+  "ok": true,
+  "detail": "0.317757"
+ },
+ {
+  "name": "trivial edge: DeltaS_min > 0.59",
+  "ok": true,
+  "detail": "0.5960"
+ },
+ {
+  "name": "trivial edge / bulk: restoration fraction = 0",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "topological bulk: DeltaS_min > 0.59",
+  "ok": true,
+  "detail": "0.5954"
+ },
+ {
+  "name": "bulk probe: late-time statistics phase-independent, transients differ only weakly",
+  "ok": true,
+  "detail": "late mean diff=1.11e-04, max transient diff=3.94e-02"
+ },
+ {
+  "name": "topological edge reaches DeltaS < 1e-3 periodically at t\u224817.5,52.5,87",
+  "ok": true,
+  "detail": "t = [17.5, 52.5, 87.0, 122.0, 157.0]"
+ },
+ {
+  "name": "finite-size: topological edge min~0, fraction constant; trivial min > 0.5",
+  "ok": true,
+  "detail": "frac = [0.3177570093457944, 0.3177570093457944, 0.3177570093457944]"
+ },
+ {
+  "name": "Js scan: topological edge min~0 for all Js; trivial fraction=0",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "omega/Js matches 2*sqrt(w0) within 2% (Js=0.1, 0.2)",
+  "ok": true,
+  "detail": "ratios=[1.8288, 1.8288], expected=1.8070"
+ },
+ {
+  "name": "tilt-angle trend: theta=pi/2 gives min~0; theta=pi/4 topo < trivial",
+  "ok": true,
+  "detail": "topo=[0.10433412399163328, 9.758025548700644e-07, 0.10433412399163433], trivial=[0.3276183609995535, 0.5959847023136501, 0.3276183609995524]"
+ }
+]

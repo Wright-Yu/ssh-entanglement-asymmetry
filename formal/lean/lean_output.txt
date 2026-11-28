@@ -1,0 +1,5 @@
+﻿# Lean verification log
+# generated 2026-11-28T16:43:41.2710379+08:00
+Lean (version 4.11.0, x86_64-w64-windows-gnu, commit ec3042d94bd1, Release)
+# command: lean formal/lean/SshVerification.lean
+# RESULT: compiled successfully (exit code 0), no errors
